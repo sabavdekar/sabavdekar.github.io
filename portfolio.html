@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saurav Bavdekar | Aerospace Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Crimson+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a0e27;
+            --secondary: #1a1f3a;
+            --accent: #00d4ff;
+            --accent-warm: #ff6b35;
+            --text: #e8edf2;
+            --text-muted: #8b95a5;
+            --border: #2a3150;
+            --code-bg: #0d1117;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Pro', serif;
+            background: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            z-index: 1000;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 2rem;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 60%;
+            height: 200%;
+            background: radial-gradient(ellipse at center, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(5deg); }
+            66% { transform: translate(-20px, 20px) rotate(-5deg); }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.2s;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.4s;
+        }
+
+        .hero h1 span {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.5em;
+            margin-top: 0.5rem;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.6s;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.8s;
+        }
+
+        .stat {
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: linear-gradient(to bottom, var(--primary) 0%, transparent 100%);
+        }
+
+        .nav-logo {
+            font-family: 'IBM Plex Mono', monospace;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Section Base */
+        section {
+            padding: 8rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+        }
+
+        /* Philosophy Section */
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .principle-card {
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            border-radius: 4px;
+            transition: transform 0.3s, border-color 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .principle-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--accent);
+            transition: height 0.3s;
+        }
+
+        .principle-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .principle-card:hover::before {
+            height: 100%;
+        }
+
+        .principle-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .principle-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .principle-description {
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            margin-top: 4rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 4rem;
+            padding-bottom: 4rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 8px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--primary);
+            z-index: 1;
+        }
+
+        .timeline-date {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-company {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .timeline-description {
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tech-tag {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            padding: 0.4rem 0.8rem;
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            color: var(--accent);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .project-card {
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .project-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            padding: 1.5rem 2.5rem 2rem;
+        }
+
+        .gallery-item {
+            height: 160px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #1a1a1a, #0d0d0d);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item::after {
+            content: "+ Add Image";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 0.75rem;
+            color: #666;
+            letter-spacing: 0.1em;
+        }
+
+        .project-content {
+            padding: 2.5rem;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-type {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .project-description {
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-highlight {
+            background: var(--code-bg);
+            border-left: 3px solid var(--accent);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .project-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .metric {
+            text-align: center;
+        }
+
+        .metric-value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* WHR Project Layout */
+        .project-card {
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+            margin-bottom: 4rem;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .project-image-banner {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-image-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.6) saturate(0.7);
+            transition: filter 0.4s, transform 0.5s;
+        }
+
+        .project-card:hover .project-image-banner img {
+            filter: brightness(0.75) saturate(0.85);
+            transform: scale(1.03);
+        }
+
+        .project-image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem 2.5rem 1.5rem;
+            background: linear-gradient(to top, rgba(10,14,39,0.95) 0%, transparent 100%);
+        }
+
+        .whr-sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .whr-block {
+            padding: 2rem 2.5rem;
+            border-right: 1px solid var(--border);
+            position: relative;
+        }
+
+        .whr-block:last-child {
+            border-right: none;
+        }
+
+        .whr-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .whr-label::before {
+            content: '';
+            display: inline-block;
+            width: 18px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .whr-block p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .whr-block strong {
+            color: var(--text);
+        }
+
+        .whr-result-highlight {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+            background: var(--code-bg);
+            border-left: 2px solid var(--accent);
+            padding: 0.6rem 1rem;
+            margin-top: 1rem;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .whr-sections {
+                grid-template-columns: 1fr;
+            }
+            .whr-block {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+            .whr-block:last-child {
+                border-bottom: none;
+            }
+            .project-image-banner {
+                height: 200px;
+            }
+        }
+
+        /* Interactive Demo */
+        .demo-container {
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .demo-title {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .demo-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .demo-control {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .demo-control label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .demo-control input {
+            padding: 0.5rem 1rem;
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            color: var(--text);
+            font-family: 'IBM Plex Mono', monospace;
+            width: 150px;
+        }
+
+        .demo-canvas {
+            width: 100%;
+            height: 400px;
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            position: relative;
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-category {
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 4px;
+        }
+
+        .skill-category-title {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .skill-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 4rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .contact-link {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .contact-link:hover {
+            color: var(--accent);
+        }
+
+        .contact-cta {
+            background: var(--secondary);
+            border: 2px solid var(--accent);
+            padding: 3rem;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .contact-cta h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-cta p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--accent);
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 3px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-family: 'IBM Plex Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.85rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+        .profile-photo {
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--border);
+            box-shadow: 0 0 40px rgba(0,0,0,0.4);
+        }
+
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .lightbox-caption {
+            text-align: center;
+            color: #ccc;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        .lightbox-counter {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            color: #888;
+            font-size: 0.8rem;
+        }
+
+        .lightbox-arrow {
+            position: absolute;
+            top: 50%;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+            padding: 10px;
+            user-select: none;
+            transform: translateY(-50%);
+        }
+
+        .lightbox-arrow.left {
+            left: 20px;
+        }
+
+        .lightbox-arrow.right {
+            right: 20px;
+        }
+
+        .lightbox-arrow:hover {
+            color: var(--accent);
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            padding-top: 60px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        .lightbox-content {
+            margin: auto;
+            display: block;
+            max-width: 85%;
+            max-height: 85%;
+            border-radius: 10px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+
+        /* Hover effect on gallery */
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-stats {
+                gap: 2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-item {
+                padding-left: 3rem;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-right {
+                order: -1;
+            }
+
+            .profile-photo {
+                width: 180px;
+                height: 180px;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grain-overlay"></div>
+
+    <nav>
+        <div class="nav-logo">SB</div>
+        <ul class="nav-links">
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <!-- <div class="hero-label">Aerospace & Robotics Engineer</div> -->
+            <h1>
+                Saurav Bavdekar
+            </h1>
+            <p class="hero-description">
+                Hi! I am an Aerospace & Robotics Engineer with experience in electric vehicle powertrain design, multiphysics CAE analysis, and robotics research.
+                I like to break complex systems down to their fundamental physics and rebuild them into optimized designs. My work emphasizes quantitative trade-offs, model validation, and decisions grounded in first principles.
+            </p>
+            <!-- <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">3.94</span>
+                    <span class="stat-label">GPA</span>
+                </div> -->
+            </div>
+            <div class="hero-right">
+            <div class="profile-photo">
+                <img src="https://lh3.googleusercontent.com/pw/AP1GczMZmbCtDuTnk-dJ9Knx6q-XHf4dXJy73raJPD3-Z10oQzVnk7KTTtiyRgy9F37tQPiVqJcJIwVs_UfwBL4H-yityedhPCWhpoAea4GWZ-7vmVwYgOL0hTILmKB76ZW7vRpNKM8tpmbNBIYmEM1skt3E=w1374-h1732-s-no-gm" alt="Saurav Bavdekar">
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-header">
+            <div class="section-label">// Featured Projects</div>
+            <h2 class="section-title">Technical Deep Dives</h2>
+            <p class="section-description">Each project broken down into the problem that motivated it, the engineering approach, and what was achieved.</p>
+        </div>
+
+        <!-- PROJECT 1: HyTech Inverter Repackaging -->
+        <div class="project-card">
+            <div class="project-image-banner">
+                <img src="https://images.squarespace-cdn.com/content/v1/5e1b94fe03f2d35a50cbbd00/1645499076440-9S4YPQONN7GYLSXK9C5O/HyTech+Car+2.jpg"
+                     onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/280px-PNG_transparency_demonstration_1.png'; this.style.filter='brightness(0.15)'"
+                     alt="HyTech FSAE Electric Vehicle">
+                <div class="project-image-overlay">
+                    <div class="project-type" style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;margin-bottom:0.4rem;">HyTech Racing · FSAE</div>
+                    <h3 style="font-size:1.9rem;font-weight:700;">Inverter Repackaging & Integration</h3>
+                </div>
+            </div>
+            <div class="whr-sections">
+                <div class="whr-block">
+                    <div class="whr-label">Why</div>
+                    <p>HyTech's HTX vehicle required a redesign to accommodate our <strong>80 kW inverter and 530 V pouch-cell pack</strong> which introduced a packaging issue — the existing enclosure had no clearance path for HV/GLV isolation, thermal management routing, or the new inverter's form factor. The electrical team needed a mechanical architecture that could actually be built and raced.</p>
+                </div>
+                <div class="whr-block">
+                    <div class="whr-label">How</div>
+                        <p>
+                        Rather than iterating blindly on packaging layouts, I reduced the problem to its governing constraints — 
+                        HV clearance requirements, thermal rejection paths, and serviceability envelopes. 
+                        Starting from these first principles, I developed CAD concepts in CATIA V6 that co-optimized 
+                        electrical isolation and physical integration.
+                        </p>
+                </div>
+                <div class="whr-block">
+                    <div class="whr-label">Results</div>
+                    <p>Produced a viable concept layout integrating all major drivetrain components within the revised enclosure envelope. Eliminated packaging conflicts while meeting HV clearance requirements.</p>
+                    <code class="whr-result-highlight">530 V pack · 80 kW inverter · FSAE EV compliant packaging</code>
+                </div>
+            </div>
+            <div style="padding: 1rem 2.5rem 1.5rem; display:flex; gap:0.5rem; flex-wrap:wrap; border-top:1px solid var(--border);">
+                <span class="tech-tag">CATIA V6 GSD</span><span class="tech-tag">HV Systems</span><span class="tech-tag">DFM</span><span class="tech-tag">Systems Integration</span>
+            </div>
+<div class="gallery-item">
+    <img src="img1.jpg" data-caption="Inverter packaging CAD layout">
+</div>
+
+<div class="gallery-item">
+    <img src="img2.jpg" data-caption="HV wiring routing and spacing constraints">
+</div>
+
+<div class="gallery-item">
+    <img src="img3.jpg" data-caption="Final integrated enclosure concept">
+</div>
+        </div>
+
+        <!-- PROJECT 2: 580V Architecture Trade Study -->
+        <div class="project-card">
+            <div class="project-image-banner">
+                <img src="https://www.mdpi.com/energies/energies-14-00800/article_deploy/html/images/energies-14-00800-g001.png"
+                     onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/280px-PNG_transparency_demonstration_1.png'; this.style.filter='brightness(0.15)'"
+                     alt="Battery pack architecture layout">
+                <div class="project-image-overlay">
+                    <div class="project-type" style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;margin-bottom:0.4rem;">HyTech Racing · Systems Engineering</div>
+                    <h3 style="font-size:1.9rem;font-weight:700;">580 V Architecture Trade Study & Layout</h3>
+                </div>
+            </div>
+            <div class="whr-sections">
+                <div class="whr-block">
+                    <div class="whr-label">Why</div>
+                    <p>The team debated whether to increase bus voltage from ~400 V to <strong>580 V</strong> for the next competition vehicle. Higher voltage improves inverter efficiency and unlocks field-weakening performance, but adds mass via larger cell count. The decision had to be quantified — not debated by intuition.</p>
+                </div>
+                <div class="whr-block">
+                    <div class="whr-label">How</div>
+                    <p>Built a multi-event competition points model from track data, calculating <strong>mass sensitivity across all FSAE dynamic events</strong>. Designed concept cell layouts for 5-segment vs. 6-segment configurations and modeled capacity vs. voltage tradeoffs and factored in lap-time improvements
+                        from field-weakening and energy density at the pack level. By quantifying system-level trade-offs — including mass sensitivity (−0.906 pts/kg) 
+                        the decision became a solvable optimization problem.
+                    </p>
+                </div>
+                <div class="whr-block">
+                    <div class="whr-label">Results</div>
+                    <p>Analysis showed the voltage increase was net-positive: lap time reduction and efficiency gains outweighed mass penalty. Provided the engineering basis that justified the 580 V architecture decision.</p>
+                    <code class="whr-result-highlight">−50 s lap time · 6.5 kWh capacity · −0.906 pts/kg sensitivity</code>
+                </div>
+            </div>
+            <div style="padding: 1rem 2.5rem 1.5rem; display:flex; gap:0.5rem; flex-wrap:wrap; border-top:1px solid var(--border);">
+                <span class="tech-tag">MATLAB</span><span class="tech-tag">Trade Study</span><span class="tech-tag">Battery Design</span><span class="tech-tag">Competition Analysis</span>
+            </div>
+<div class="gallery-item">
+    <img src="img1.jpg" data-caption="Inverter packaging CAD layout">
+</div>
+
+<div class="gallery-item">
+    <img src="img2.jpg" data-caption="HV wiring routing and spacing constraints">
+</div>
+
+<div class="gallery-item">
+    <img src="img3.jpg" data-caption="Final integrated enclosure concept">
+</div>
+        </div>
+
+        <!-- PROJECT 3: ARL Lunar Odometry Research -->
+        <div class="project-card">
+            <div class="project-image-banner">
+                <img src="https://www.stereolabs.com/assets/images/documentation/zed-integration-robot.jpg"
+                     onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/280px-PNG_transparency_demonstration_1.png'; this.style.filter='brightness(0.15)'"
+                     alt="ZED stereo camera robot integration">
+                <div class="project-image-overlay">
+                    <div class="project-type" style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;margin-bottom:0.4rem;">Georgia Tech ARL · Research</div>
+                    <h3 style="font-size:1.9rem;font-weight:700;">Lunar Stereo Odometry Pipeline</h3>
+                </div>
+            </div>
+            <div class="whr-sections">
+                <div class="whr-block">
+                    <div class="whr-label">Why</div>
+                    <p>Lunar surface navigation breaks classical visual odometry: the terrain has <strong>minimal texture contrast, extreme shadow gradients, and no GPS</strong>. Traditional feature-matching SLAM algorithms lose tracking in these conditions. Reliable depth-aware localization is a prerequisite for autonomous lunar rovers.</p>
+                </div>
+                <div class="whr-block">
+                    <div class="whr-label">How</div>
+                    <p>Developing a <strong>stereo vision pipeline using ZED cameras</strong> with transformer-based architectures for feature extraction — replacing hand-crafted descriptors with learned representations robust to low-contrast regolith. Building depth-aware tracking by fusing disparity maps with visual odometry estimates to maintain positional accuracy across featureless terrain.
+                        Replacing heuristic feature detectors with transformer-based representations allows the model 
+                        to learn invariant features directly from data, improving robustness in regimes where 
+                        hand-engineered methods collapse.
+                    </p>
+                </div>
+                <div class="whr-block">
+                    <div class="whr-label">Results</div>
+                    <p>Active research under Dr. Nakka at the Aerospace Robotics Lab. Pipeline architecture validated on simulated low-contrast environments; currently integrating ZED hardware for physical testing.</p>
+                    <code class="whr-result-highlight">Transformer features · ZED stereo · depth-aware odometry</code>
+                </div>
+            </div>
+            <div style="padding: 1rem 2.5rem 1.5rem; display:flex; gap:0.5rem; flex-wrap:wrap; border-top:1px solid var(--border);">
+                <span class="tech-tag">Computer Vision</span><span class="tech-tag">Transformers</span><span class="tech-tag">SLAM</span><span class="tech-tag">Python</span><span class="tech-tag">ZED SDK</span>
+            </div>
+            <div class="project-gallery">
+                <div class="gallery-item"></div>
+                <div class="gallery-item"></div>
+                <div class="gallery-item"></div>   
+            </div>
+        </div>                
+
+        <!-- PROJECT 4: Axial Flux Motor -->
+        <div class="project-card">
+            <div class="project-image-banner">
+                <img src="https://odriverobotics.com/wp-content/uploads/2021/06/axial-flux-1536x864.jpg"
+                     onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/280px-PNG_transparency_demonstration_1.png'; this.style.filter='brightness(0.15)'"
+                     alt="Axial flux motor build">
+                <div class="project-image-overlay">
+                    <div class="project-type" style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;margin-bottom:0.4rem;">Personal Project · Electric Machines</div>
+                    <h3 style="font-size:1.9rem;font-weight:700;">Axial Flux Motor — Ground-Up Build</h3>
+                </div>
+            </div>
+            <div class="whr-sections">
+                <div class="whr-block">
+                    <div class="whr-label">Why</div>
+                    <p>Axial flux motors offer <strong>superior torque density and packaging efficiency</strong> compared to radial machines — critical for FSAE and aerospace applications. Most engineers work with off-the-shelf motors and never understand the electromagnetic-mechanical coupling at the design level. Building one from scratch forces that understanding.</p>
+                </div>
+                <div class="whr-block">
+                    <div class="whr-label">How</div>
+                    <p>Designed the magnetic circuit from first principles: calculating air gap flux density, stator winding layout, and rotor magnet geometry. Modeled back-EMF, cogging torque, and thermal dissipation analytically before committing to fabrication. Used <strong>FDM and metal 3D printing</strong> for housing, custom wound stator, and NdFeB permanent magnets for the rotor discs.</p>
+                </div>
+                <div class="whr-block">
+                    <div class="whr-label">Results</div>
+                    <p>Functional YASA-topology axial flux motor demonstrating calculated torque output. Build process revealed critical manufacturing sensitivities in rotor balance and stator winding symmetry that textbooks don't surface.</p>
+                    <code class="whr-result-highlight">YASA topology · NdFeB magnets · custom wound stator</code>
+                </div>
+            </div>
+            <div style="padding: 1rem 2.5rem 1.5rem; display:flex; gap:0.5rem; flex-wrap:wrap; border-top:1px solid var(--border);">
+                <span class="tech-tag">Electromagnetics</span><span class="tech-tag">FEA</span><span class="tech-tag">Metal 3D Print</span><span class="tech-tag">Motor Design</span>
+            </div>
+<div class="gallery-item">
+    <img src="img1.jpg" data-caption="Inverter packaging CAD layout">
+</div>
+
+<div class="gallery-item">
+    <img src="img2.jpg" data-caption="HV wiring routing and spacing constraints">
+</div>
+
+<div class="gallery-item">
+    <img src="img3.jpg" data-caption="Final integrated enclosure concept">
+</div>
+        </div>
+
+        <!-- PROJECT 5: 2RC Battery Testing & Modeling -->
+        <div class="project-card">
+            <div class="project-image-banner">
+                <img src="https://www.researchgate.net/publication/349643180/figure/fig1/AS:995677157462017@1614417895764/Schematic-diagram-of-the-second-order-resistor-capacitor-2RC-battery-model.png"
+                     onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/280px-PNG_transparency_demonstration_1.png'; this.style.filter='brightness(0.15)'"
+                     alt="2RC battery model schematic">
+                <div class="project-image-overlay">
+                    <div class="project-type" style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;margin-bottom:0.4rem;">HyTech Racing · Battery Systems</div>
+                    <h3 style="font-size:1.9rem;font-weight:700;">2RC Battery Model — HPPC Testing & SOC</h3>
+                </div>
+            </div>
+            <div class="whr-sections">
+                <div class="whr-block">
+                    <div class="whr-label">Why</div>
+                    <p>Accurate <strong>state-of-charge estimation is the foundation</strong> of energy strategy in FSAE endurance events. Without a calibrated cell model, energy management is guesswork — risking a dead pack mid-race or leaving performance on the table. The team needed an ECU-deployable SOC estimator based on actual cell characterization, not datasheet values.</p>
+                </div>
+                <div class="whr-block">
+                    <div class="whr-label">How</div>
+                    <p>Characterized cells using <strong>SAE standard HPPC (Hybrid Pulse Power Characterization)</strong> test protocol across multiple temperatures and SOC setpoints. Fit the measured transient voltage response to a 2RC equivalent circuit model — extracting R0, R1, C1, R2, C2 as functions of SOC and temperature. Coupled the electrical model with a <strong>cell thermal model</strong> to capture temperature-dependent parameter drift.</p>
+                </div>
+                <div class="whr-block">
+                    <div class="whr-label">Results</div>
+                    <p>Parameterized 2RC model validated against pulsed discharge data. Framework is structured for Kalman filter integration for real-time SOC estimation on the vehicle's BMS.</p>
+                    <code class="whr-result-highlight">HPPC characterization · thermal-coupled 2RC · Kalman-ready</code>
+                </div>
+            </div>
+            <div style="padding: 1rem 2.5rem 1.5rem; display:flex; gap:0.5rem; flex-wrap:wrap; border-top:1px solid var(--border);">
+                <span class="tech-tag">MATLAB</span><span class="tech-tag">Battery Modeling</span><span class="tech-tag">HPPC Testing</span><span class="tech-tag">Thermal Modeling</span><span class="tech-tag">State Estimation</span>
+            </div>
+<div class="gallery-item">
+    <img src="img1.jpg" data-caption="Inverter packaging CAD layout">
+</div>
+
+<div class="gallery-item">
+    <img src="img2.jpg" data-caption="HV wiring routing and spacing constraints">
+</div>
+
+<div class="gallery-item">
+    <img src="img3.jpg" data-caption="Final integrated enclosure concept">
+</div>
+        </div>
+
+    </section>
+
+    <section id="skills">
+        <div class="section-header">
+            <div class="section-label">// Technical Skills</div>
+            <h2 class="section-title">Engineering Toolkit</h2>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3 class="skill-category-title">CFD & FEA</h3>
+                <ul class="skill-list">
+                    <li>Ansys Fluent / Star-CCM+</li>
+                    <li>Abaqus CAE</li>
+                    <li>LS-DYNA</li>
+                    <li>ANSA / META</li>
+                    <li>PreonLab (SPH)</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h3 class="skill-category-title">CAD & Design</h3>
+                <ul class="skill-list">
+                    <li>CATIA V6 GSD</li>
+                    <li>nTopology</li>
+                    <li>SolidWorks</li>
+                    <li>Generative Design</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h3 class="skill-category-title">Programming</h3>
+                <ul class="skill-list">
+                    <li>Python (NumPy, SciPy, Matplotlib)</li>
+                    <li>MATLAB / Simulink</li>
+                    <li>Java</li>
+                    <li>Arduino (C++)</li>
+                    <li>Git Version Control</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h3 class="skill-category-title">Specializations</h3>
+                <ul class="skill-list">
+                    <li>Conjugate Heat Transfer</li>
+                    <li>Structural & Fatigue Analysis</li>
+                    <li>Multiphysics Coupling</li>
+                    <li>Battery Thermal Management</li>
+                    <li>High Voltage Systems</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h3 class="skill-category-title">Machine Learning</h3>
+                <ul class="skill-list">
+                    <li>Computer Vision (YOLO)</li>
+                    <li>Transformer Architectures</li>
+                    <li>PyTorch / TensorFlow</li>
+                    <li>SLAM & Odometry</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h3 class="skill-category-title">Manufacturing</h3>
+                <ul class="skill-list">
+                    <li>Haas VF2 CNC Machining</li>
+                    <li>3D Printing (FDM, Resin, Metal)</li>
+                    <li>DFM Principles</li>
+                    <li>Composite Manufacturing</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-header">
+            <div class="section-label">// Get In Touch</div>
+            <h2 class="section-title">Let's Build Something</h2>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span class="contact-icon">📧</span>
+                    <a href="mailto:sauravbavdekar@gmail.com" class="contact-link">sauravbavdekar@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📱</span>
+                    <a href="tel:+15186989562" class="contact-link">+1 (518) 698-9562</a>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">💼</span>
+                    <a href="https://linkedin.com/in/sauravbavdekar" target="_blank" class="contact-link">linkedin.com/in/sauravbavdekar</a>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">🎓</span>
+                    <div class="contact-link">Georgia Institute of Technology</div>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">🔐</span>
+                    <div class="contact-link">US Citizen • Former DOE Clearance</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Saurav Bavdekar </p>
+    </footer>
+
+<div id="lightbox" class="lightbox">
+    <span class="lightbox-close">&times;</span>
+
+    <img class="lightbox-content" id="lightbox-img">
+
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+    <div class="lightbox-counter" id="lightbox-counter"></div>
+
+    <div class="lightbox-arrow left" id="prev">&#10094;</div>
+    <div class="lightbox-arrow right" id="next">&#10095;</div>
+</div>
+
+</body>
+
+    <script>
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const closeBtn = document.querySelector(".lightbox-close");
+
+    // Open image
+    document.querySelectorAll(".gallery-item img").forEach(img => {
+        img.addEventListener("click", () => {
+            lightbox.style.display = "block";
+            lightboxImg.src = img.src;
+        });
+    });
+
+    // Close button
+    closeBtn.onclick = () => {
+        lightbox.style.display = "none";
+    };
+
+    // Close on outside click
+    lightbox.onclick = (e) => {
+        if (e.target === lightbox) {
+            lightbox.style.display = "none";
+        }
+    };
+
+    // Close with ESC key
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            lightbox.style.display = "none";
+        }
+    });
+</script>
+</html>
