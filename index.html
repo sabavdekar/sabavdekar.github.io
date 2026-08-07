@@ -385,12 +385,15 @@
         }
 
         .gallery-item {
-            height: 160px;
             border-radius: 10px;
-            background: linear-gradient(135deg, #1a1a1a, #0d0d0d);
+            background: #000;
             border: 1px solid var(--border);
             position: relative;
             overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            aspect-ratio: 4 / 3;
         }
 
         .gallery-item::after {
@@ -402,6 +405,8 @@
             font-size: 0.75rem;
             color: #666;
             letter-spacing: 0.1em;
+            pointer-events: none;
+            z-index: -1;
         }
 
         .project-content {
@@ -470,6 +475,17 @@
         .metric-label {
             font-size: 0.85rem;
             color: var(--text-muted);
+        }
+
+
+        .project-gallery .gallery-item:only-child {
+            grid-column: 1 / -1;
+        }
+
+        @media (min-width: 769px) {
+            .project-gallery:has(.gallery-item:nth-child(2):last-child) {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         /* WHR Project Layout */
@@ -861,9 +877,10 @@
         .gallery-item img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             cursor: pointer;
             transition: transform 0.3s ease;
+            background: #000;
         }
 
         .gallery-item img:hover {
@@ -927,7 +944,7 @@
             </h1>
             <p class="hero-description">
                 Hi! I am an Aerospace & Robotics Engineer with experience in electric vehicle powertrain design, multiphysics CAE analysis, and robotics research.
-                I like to break complex systems down to their fundamental physics and rebuild them into optimized designs. My work emphasizes quantitative trade-offs, model validation, and decisions grounded in first principles.
+                I like to break complex systems down to their fundamental physics and rebuild them into optimized designs. I break down problems by finding sensitivities, modeling & validation, and making decisions grounded in first principles.
             </p>
             <!-- <div class="hero-stats">
                 <div class="stat">
@@ -946,13 +963,13 @@
         <div class="section-header">
             <div class="section-label">// Featured Projects</div>
             <h2 class="section-title">Technical Deep Dives</h2>
-            <p class="section-description">Each project broken down into the problem that motivated it, the engineering approach, and what was achieved.</p>
-        </div>
+<!--             <p class="section-description">Each project broken down into the problem that motivated it, the engineering approach, and what was achieved.</p>
+ -->        </div>
 
         <!-- PROJECT 1: HyTech Inverter Repackaging -->
         <div class="project-card">
             <div class="project-image-banner">
-                <img src="https://images.squarespace-cdn.com/content/v1/5e1b94fe03f2d35a50cbbd00/1645499076440-9S4YPQONN7GYLSXK9C5O/HyTech+Car+2.jpg"
+                <img src="Photos/Inverter_Photos/Screenshot 2026-08-07 023138.png"
                      onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/280px-PNG_transparency_demonstration_1.png'; this.style.filter='brightness(0.15)'"
                      alt="HyTech FSAE Electric Vehicle">
                 <div class="project-image-overlay">
@@ -968,10 +985,7 @@
                 <div class="whr-block">
                     <div class="whr-label">How</div>
                         <p>
-                        Rather than iterating blindly on packaging layouts, I reduced the problem to its governing constraints — 
-                        HV clearance requirements, thermal rejection paths, and serviceability envelopes. 
-                        Starting from these first principles, I developed CAD concepts in CATIA V6 that co-optimized 
-                        electrical isolation and physical integration.
+                        This project required a lot of cross-functional collaboration to other subteams where I had to package all the electronics to meet HV creep and clearance requirements, as well as fit all the electrical connectors into a reduced area behind the driver's seat. This was a highly iterative process that relied modeling installation paths for the various electrical components that would have to be connected & disconnected.
                         </p>
                 </div>
                 <div class="whr-block">
@@ -983,23 +997,58 @@
             <div style="padding: 1rem 2.5rem 1.5rem; display:flex; gap:0.5rem; flex-wrap:wrap; border-top:1px solid var(--border);">
                 <span class="tech-tag">CATIA V6 GSD</span><span class="tech-tag">HV Systems</span><span class="tech-tag">DFM</span><span class="tech-tag">Systems Integration</span>
             </div>
-<div class="gallery-item">
-    <img src="img1.jpg" data-caption="Inverter packaging CAD layout">
-</div>
-
-<div class="gallery-item">
-    <img src="img2.jpg" data-caption="HV wiring routing and spacing constraints">
-</div>
-
-<div class="gallery-item">
-    <img src="img3.jpg" data-caption="Final integrated enclosure concept">
+<div class="project-gallery">
+    <div class="gallery-item">
+        <img src="Photos/Inverter_Photos/Screenshot%202026-08-07%20023311.png" data-caption="Inverter packaging / integration photo" alt="Inverter packaging and integration">
+    </div>
+    <div class="gallery-item">
+        <img src="Photos/Inverter_Photos/Screenshot%202026-08-07%20023310.png" data-caption="Inverter integration photo" alt="Inverter integration">
+    </div>
 </div>
         </div>
 
-        <!-- PROJECT 2: 580V Architecture Trade Study -->
+        <!-- PROJECT 2: 2RC Battery Testing & Modeling (HPPC) -->
         <div class="project-card">
             <div class="project-image-banner">
-                <img src="https://www.mdpi.com/energies/energies-14-00800/article_deploy/html/images/energies-14-00800-g001.png"
+<!--                 <img src="https://www.researchgate.net/publication/349643180/figure/fig1/AS:995677157462017@1614417895764/Schematic-diagram-of-the-second-order-resistor-capacitor-2RC-battery-model.png"
+                     onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/280px-PNG_transparency_demonstration_1.png'; this.style.filter='brightness(0.15)'"
+                     alt="2RC battery model schematic"> -->
+                <div class="project-image-overlay">
+                    <div class="project-type" style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;margin-bottom:0.4rem;">HyTech Racing · Battery Systems</div>
+                    <h3 style="font-size:1.9rem;font-weight:700;">2RC Battery Model — HPPC Testing & SOC</h3>
+                </div>
+            </div>
+            <div class="whr-sections">
+                <div class="whr-block">
+                    <div class="whr-label">Why</div>
+                    <p>Accurate <strong>state-of-charge estimation</strong> is the foundation of energy strategy in FSAE endurance events. Without a calibrated cell model, energy management is guesswork. The team needed an ECU-deployable SOC estimator based on actual cell characterization with numbers for usable capacity.</p>
+                </div>
+                <div class="whr-block">
+                    <div class="whr-label">How</div>
+                    <p>Characterized cells using <strong>SAE standard HPPC (Hybrid Pulse Power Characterization)</strong> test protocol across multiple temperatures and SOC setpoints. Fit the measured transient voltage response to a 2RC equivalent circuit model — extracting R0, R1, C1, R2, C2 as functions of SOC and temperature. </p>
+                </div>
+                <div class="whr-block">
+                    <div class="whr-label">Results</div>
+                    <p>Parameterized 2RC model validated against pulsed discharge data. Framework is structured for Kalman filter integration for real-time SOC estimation on the vehicle's BMS. Future work to couple electrical model with a <strong>cell thermal model</strong> to capture temperature-dependent parameter drift.</p>
+                </div>
+            </div>
+            <div style="padding: 1rem 2.5rem 1.5rem; display:flex; gap:0.5rem; flex-wrap:wrap; border-top:1px solid var(--border);">
+                <span class="tech-tag">MATLAB</span><span class="tech-tag">Battery Modeling</span><span class="tech-tag">HPPC Testing</span><span class="tech-tag">Thermal Modeling</span><span class="tech-tag">State Estimation</span>
+            </div>
+<div class="project-gallery">
+    <div class="gallery-item">
+        <img src="Photos/Cell_Testing/Screenshot%202026-08-07%20024316.png" data-caption="Cell testing setup" alt="Cell testing setup">
+    </div>
+    <div class="gallery-item">
+        <img src="Photos/Cell_Testing/Screenshot%202026-08-07%20024338.png" data-caption="Cell testing instrumentation" alt="Cell testing instrumentation">
+    </div>
+</div>
+        </div>
+
+        <!-- PROJECT 3: 580V Architecture Trade Study -->
+        <div class="project-card">
+            <div class="project-image-banner">
+                <img src="Photos/Architecture_Trade_Study/design_tradeoffs_summary.png"
                      onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/280px-PNG_transparency_demonstration_1.png'; this.style.filter='brightness(0.15)'"
                      alt="Battery pack architecture layout">
                 <div class="project-image-overlay">
@@ -1028,60 +1077,16 @@
             <div style="padding: 1rem 2.5rem 1.5rem; display:flex; gap:0.5rem; flex-wrap:wrap; border-top:1px solid var(--border);">
                 <span class="tech-tag">MATLAB</span><span class="tech-tag">Trade Study</span><span class="tech-tag">Battery Design</span><span class="tech-tag">Competition Analysis</span>
             </div>
-<div class="gallery-item">
-    <img src="img1.jpg" data-caption="Inverter packaging CAD layout">
-</div>
-
-<div class="gallery-item">
-    <img src="img2.jpg" data-caption="HV wiring routing and spacing constraints">
-</div>
-
-<div class="gallery-item">
-    <img src="img3.jpg" data-caption="Final integrated enclosure concept">
-</div>
+<div class="project-gallery">
+                <div class="gallery-item">
+                    <img src="Photos/Architecture_Trade_Study/battery_pack_layout.png"
+                         data-caption="Battery pack architecture layout"
+                         alt="Battery pack architecture layout">
+                </div>
+            </div>
         </div>
 
-        <!-- PROJECT 3: ARL Lunar Odometry Research -->
-        <div class="project-card">
-            <div class="project-image-banner">
-                <img src="https://www.stereolabs.com/assets/images/documentation/zed-integration-robot.jpg"
-                     onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/280px-PNG_transparency_demonstration_1.png'; this.style.filter='brightness(0.15)'"
-                     alt="ZED stereo camera robot integration">
-                <div class="project-image-overlay">
-                    <div class="project-type" style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;margin-bottom:0.4rem;">Georgia Tech ARL · Research</div>
-                    <h3 style="font-size:1.9rem;font-weight:700;">Lunar Stereo Odometry Pipeline</h3>
-                </div>
-            </div>
-            <div class="whr-sections">
-                <div class="whr-block">
-                    <div class="whr-label">Why</div>
-                    <p>Lunar surface navigation breaks classical visual odometry: the terrain has <strong>minimal texture contrast, extreme shadow gradients, and no GPS</strong>. Traditional feature-matching SLAM algorithms lose tracking in these conditions. Reliable depth-aware localization is a prerequisite for autonomous lunar rovers.</p>
-                </div>
-                <div class="whr-block">
-                    <div class="whr-label">How</div>
-                    <p>Developing a <strong>stereo vision pipeline using ZED cameras</strong> with transformer-based architectures for feature extraction — replacing hand-crafted descriptors with learned representations robust to low-contrast regolith. Building depth-aware tracking by fusing disparity maps with visual odometry estimates to maintain positional accuracy across featureless terrain.
-                        Replacing heuristic feature detectors with transformer-based representations allows the model 
-                        to learn invariant features directly from data, improving robustness in regimes where 
-                        hand-engineered methods collapse.
-                    </p>
-                </div>
-                <div class="whr-block">
-                    <div class="whr-label">Results</div>
-                    <p>Active research under Dr. Nakka at the Aerospace Robotics Lab. Pipeline architecture validated on simulated low-contrast environments; currently integrating ZED hardware for physical testing.</p>
-                    <code class="whr-result-highlight">Transformer features · ZED stereo · depth-aware odometry</code>
-                </div>
-            </div>
-            <div style="padding: 1rem 2.5rem 1.5rem; display:flex; gap:0.5rem; flex-wrap:wrap; border-top:1px solid var(--border);">
-                <span class="tech-tag">Computer Vision</span><span class="tech-tag">Transformers</span><span class="tech-tag">SLAM</span><span class="tech-tag">Python</span><span class="tech-tag">ZED SDK</span>
-            </div>
-            <div class="project-gallery">
-                <div class="gallery-item"></div>
-                <div class="gallery-item"></div>
-                <div class="gallery-item"></div>   
-            </div>
-        </div>                
-
-        <!-- PROJECT 4: Axial Flux Motor -->
+        <!-- PROJECT 4: Axial Flux Motor
         <div class="project-card">
             <div class="project-image-banner">
                 <img src="https://odriverobotics.com/wp-content/uploads/2021/06/axial-flux-1536x864.jpg"
@@ -1089,7 +1094,7 @@
                      alt="Axial flux motor build">
                 <div class="project-image-overlay">
                     <div class="project-type" style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;margin-bottom:0.4rem;">Personal Project · Electric Machines</div>
-                    <h3 style="font-size:1.9rem;font-weight:700;">Axial Flux Motor — Ground-Up Build</h3>
+                    <h3 style="font-size:1.9rem;font-weight:700;">Axial Flux Motor — Personal Project</h3>
                 </div>
             </div>
             <div class="whr-sections">
@@ -1110,58 +1115,50 @@
             <div style="padding: 1rem 2.5rem 1.5rem; display:flex; gap:0.5rem; flex-wrap:wrap; border-top:1px solid var(--border);">
                 <span class="tech-tag">Electromagnetics</span><span class="tech-tag">FEA</span><span class="tech-tag">Metal 3D Print</span><span class="tech-tag">Motor Design</span>
             </div>
-<div class="gallery-item">
-    <img src="img1.jpg" data-caption="Inverter packaging CAD layout">
-</div>
-
-<div class="gallery-item">
-    <img src="img2.jpg" data-caption="HV wiring routing and spacing constraints">
-</div>
-
-<div class="gallery-item">
-    <img src="img3.jpg" data-caption="Final integrated enclosure concept">
-</div>
         </div>
 
-        <!-- PROJECT 5: 2RC Battery Testing & Modeling -->
+
+    -->
+
+        <!-- PROJECT 5: ARL Lunar Odometry Research (ZED Camera) -->
         <div class="project-card">
             <div class="project-image-banner">
-                <img src="https://www.researchgate.net/publication/349643180/figure/fig1/AS:995677157462017@1614417895764/Schematic-diagram-of-the-second-order-resistor-capacitor-2RC-battery-model.png"
+                <img src="https://www.stereolabs.com/assets/images/documentation/zed-integration-robot.jpg"
                      onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/280px-PNG_transparency_demonstration_1.png'; this.style.filter='brightness(0.15)'"
-                     alt="2RC battery model schematic">
+                     alt="ZED stereo camera robot integration">
                 <div class="project-image-overlay">
-                    <div class="project-type" style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;margin-bottom:0.4rem;">HyTech Racing · Battery Systems</div>
-                    <h3 style="font-size:1.9rem;font-weight:700;">2RC Battery Model — HPPC Testing & SOC</h3>
+                    <div class="project-type" style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;margin-bottom:0.4rem;">Georgia Tech ARL · Research</div>
+                    <h3 style="font-size:1.9rem;font-weight:700;">Lunar Stereo Odometry Pipeline</h3>
                 </div>
             </div>
             <div class="whr-sections">
                 <div class="whr-block">
                     <div class="whr-label">Why</div>
-                    <p>Accurate <strong>state-of-charge estimation is the foundation</strong> of energy strategy in FSAE endurance events. Without a calibrated cell model, energy management is guesswork — risking a dead pack mid-race or leaving performance on the table. The team needed an ECU-deployable SOC estimator based on actual cell characterization, not datasheet values.</p>
+                    <p>Lunar surface navigation breaks classical visual odometry: the terrain has <strong>minimal texture contrast, extreme shadow gradients, and no GPS</strong>. Traditional feature-matching SLAM algorithms lose tracking in these conditions. Reliable depth-aware localization is a prerequisite for autonomous lunar rovers.</p>
                 </div>
                 <div class="whr-block">
                     <div class="whr-label">How</div>
-                    <p>Characterized cells using <strong>SAE standard HPPC (Hybrid Pulse Power Characterization)</strong> test protocol across multiple temperatures and SOC setpoints. Fit the measured transient voltage response to a 2RC equivalent circuit model — extracting R0, R1, C1, R2, C2 as functions of SOC and temperature. Coupled the electrical model with a <strong>cell thermal model</strong> to capture temperature-dependent parameter drift.</p>
+                    <p>Developing a <strong>stereo vision pipeline using ZED cameras</strong> with transformer-based architectures for feature extraction. Building depth-aware tracking by fusing disparity maps with visual odometry estimates to maintain positional accuracy across featureless terrain.
+                        Replacing heuristic feature detectors with transformer-based representations allows the model 
+                        to learn invariant features directly from data, which theorhetically improves robustness in regimes where 
+                        hard-coded methods collapse.
+                    </p>
                 </div>
                 <div class="whr-block">
                     <div class="whr-label">Results</div>
-                    <p>Parameterized 2RC model validated against pulsed discharge data. Framework is structured for Kalman filter integration for real-time SOC estimation on the vehicle's BMS.</p>
-                    <code class="whr-result-highlight">HPPC characterization · thermal-coupled 2RC · Kalman-ready</code>
+                    <p>Active research under Dr. Nakka at the Aerospace Robotics Lab. Pipeline architecture validated on simulated low-contrast environments; currently integrating ZED hardware for physical testing.</p>
                 </div>
             </div>
             <div style="padding: 1rem 2.5rem 1.5rem; display:flex; gap:0.5rem; flex-wrap:wrap; border-top:1px solid var(--border);">
-                <span class="tech-tag">MATLAB</span><span class="tech-tag">Battery Modeling</span><span class="tech-tag">HPPC Testing</span><span class="tech-tag">Thermal Modeling</span><span class="tech-tag">State Estimation</span>
+                <span class="tech-tag">Computer Vision</span><span class="tech-tag">Transformers</span><span class="tech-tag">SLAM</span><span class="tech-tag">Python</span><span class="tech-tag">ZED SDK</span>
             </div>
-<div class="gallery-item">
-    <img src="img1.jpg" data-caption="Inverter packaging CAD layout">
-</div>
-
-<div class="gallery-item">
-    <img src="img2.jpg" data-caption="HV wiring routing and spacing constraints">
-</div>
-
-<div class="gallery-item">
-    <img src="img3.jpg" data-caption="Final integrated enclosure concept">
+            <div class="project-gallery">
+    <div class="gallery-item">
+        <img src="Photos/Zed_Camera/image.png" data-caption="ZED stereo camera setup" alt="ZED stereo camera setup">
+    </div>
+    <div class="gallery-item">
+        <img src="Photos/Zed_Camera/Screenshot%202026-08-07%20025829.png" data-caption="ZED camera research setup" alt="ZED camera research setup">
+    </div>
 </div>
         </div>
 
