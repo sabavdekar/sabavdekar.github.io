@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Engineering projects by Saurav Bavdekar in guidance and control, field robotics, and electric powertrains.">
+    <title>Saurav Bavdekar | Engineering Portfolio</title>
+    <link rel="stylesheet" href="assets/portfolio.css">
+    <script defer src="assets/portfolio.js"></script>
+</head>
+<body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="wordmark" href="#top" aria-label="Saurav Bavdekar, home">SB</a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <button class="print-button" id="print-portfolio" type="button" hidden>
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM6 11.5h.01"/>
+                </svg>
+                Save as PDF
+            </button>
+        </div>
+    </header>
+
+    <main id="main">
+        <header class="intro shell">
+            <div class="intro-main">
+                <p class="eyebrow">Engineering portfolio</p>
+                <h1>Saurav Bavdekar</h1>
+                <p class="intro-role">Aerospace engineering &amp; robotics</p>
+                <p class="intro-copy">I work on guidance, navigation, and control for autonomous systems and design electric powertrains for Formula SAE. My projects span closed-loop simulation, field robotics, and hardware testing.</p>
+            </div>
+            <div class="intro-education">
+                <p class="eyebrow">Georgia Institute of Technology</p>
+                <p>BS/MS Aerospace Engineering<br>Minor in Robotics</p>
+                <p class="muted">Expected spring 2027</p>
+            </div>
+        </header>
+
+        <section class="projects shell" id="projects" aria-labelledby="projects-heading">
+            <h2 id="projects-heading">Selected projects</h2>
+            <div class="project-layout">
+                <nav class="project-index" aria-label="Project index">
+                    <p class="eyebrow">On this page</p>
+                    <ul>
+                        <li><a href="#lunar-robotics">Lunar multi-rover mapping</a></li>
+                        <li><a href="#ht11-battery-architecture">HT11 battery architecture</a></li>
+                        <li><a href="#battery-interconnect">Battery interconnect</a></li>
+                        <li><a href="#inverter-repackaging">Inverter repackaging</a></li>
+                        <li><a href="#drone-mpc">Drone model predictive control</a></li>
+                        <li><a href="#pouch-cell-testing">Pouch-cell testing</a></li>
+                        <li><a href="#axial-flux-motor">Axial flux motor</a></li>
+                    </ul>
+                </nav>
+
+                <div class="project-list">
+                    <article class="project project--featured" id="lunar-robotics">
+                        <header class="project-heading">
+                            <p class="project-meta">Georgia Tech Aerospace Robotics Lab <span>·</span> Jan 2026–present</p>
+                            <h3>Lunar Multi-Rover Mapping</h3>
+                        </header>
+                        <figure class="featured-image">
+                            <img src="assets/leo-rover-testbed.webp" width="1680" height="876" alt="Two white LEO rovers crossing a rugged indoor terrain bed under low-angle lighting">
+                            <figcaption>LEO rovers on the lab’s lunar terrain testbed.</figcaption>
+                        </figure>
+                        <div class="project-body">
+                            <div class="project-method">
+                                <h4>Motivation</h4>
+                                <p>Lunar rovers have to map low-texture terrain without GPS, often under deep shadows. Collaborative exploration needs a common map that can incorporate what different rovers see.</p>
+                                <h4>Approach</h4>
+                                <p>I’m developing a multi-agent simultaneous localization and mapping (SLAM) pipeline in ROS 2 that fuses ZED stereo camera data across distributed LEO rovers.</p>
+                            </div>
+                            <div class="project-result">
+                                <h4>Results</h4>
+                                <p class="result-value">Research in progress</p>
+                                <p>The pipeline is being developed for real-time collaborative mapping to support exploration planning with a vision-language model.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project" id="ht11-battery-architecture">
+                        <header class="project-heading">
+                            <p class="project-meta">HyTech Racing <span>·</span> 2027 Formula SAE vehicle</p>
+                            <h3>HT11 Battery Architecture</h3>
+                        </header>
+                        <div class="project-body">
+                            <div class="project-method">
+                                <h4>Motivation</h4>
+                                <p>HyTech needed to size the 2027 battery for a 22-lap endurance run. The reference pack was 529.2 V max and 6.29 kWh. More usable energy came with added cell and cooling mass that could cost points in other events.</p>
+                                <h4>Methodology</h4>
+                                <ol class="method-steps">
+                                    <li><strong>Model event points.</strong> I updated the two-degree-of-freedom MATLAB LapSim for the new motor and inverter, swept DC bus voltage to capture field weakening, and converted mass, center-of-gravity, and inertia sensitivities into event points.</li>
+                                    <li><strong>Size for endurance pace.</strong> I calibrated driver pace with Michigan autocross data. I modeled road loads, drivetrain losses, regen, and cell heating over 22 laps, then used HTX cooling performance to estimate cooling mass.</li>
+                                    <li><strong>Compare cells and layouts.</strong> I compared usable energy at high discharge rates and five- versus six-module layouts under packaging, voltage, and energy constraints. The team checked the candidate cell’s response to regen current with short charge pulses.</li>
+                                </ol>
+                            </div>
+                            <div class="project-result">
+                                <h4>Results</h4>
+                                <p class="result-value">595 V <span>·</span> 7.4 kWh</p>
+                                <p>The five-module design improved pack energy and power density by about 15%. The 22-lap sizing simulation averaged 61.0 s per lap and recovered 19.5% of gross energy use through regen.</p>
+                            </div>
+                        </div>
+                        <details class="project-figures">
+                            <summary>Pack-sizing figures <span class="figure-count">(6)</span><span class="figure-toggle" aria-hidden="true"></span></summary>
+                            <div class="project-gallery">
+                                <a class="gallery-item" href="assets/hytech/ht11-acceleration-sweep.webp">
+                                    <img src="assets/hytech/ht11-acceleration-sweep.webp" width="1002" height="715" loading="lazy" decoding="async" alt="Simulated acceleration time versus DC bus voltage for three vehicle masses">
+                                    <span class="gallery-caption">LapSim voltage and mass sweep</span>
+                                </a>
+                                <a class="gallery-item" href="assets/hytech/ht11-cell-heat.webp">
+                                    <img src="assets/hytech/ht11-cell-heat.webp" width="1110" height="988" loading="lazy" decoding="async" alt="Cell heating plotted against RMS pack current">
+                                    <span class="gallery-caption">Cell heating and cooling sizing</span>
+                                </a>
+                                <a class="gallery-item" href="assets/hytech/ht11-pack-mass.webp">
+                                    <img src="assets/hytech/ht11-pack-mass.webp" width="458" height="476" loading="lazy" decoding="async" alt="Added mass versus pack size, with curves for cooling and total pack mass">
+                                    <span class="gallery-caption">Pack size versus added mass</span>
+                                </a>
+                                <a class="gallery-item" href="assets/hytech/ht11-endurance-current.webp">
+                                    <img src="assets/hytech/ht11-endurance-current.webp" width="946" height="601" loading="lazy" decoding="async" alt="Simulated pack current across 22 endurance laps">
+                                    <span class="gallery-caption">22-lap endurance current profile</span>
+                                </a>
+                                <a class="gallery-item" href="assets/hytech/ht11-module-mass-breakdown.webp">
+                                    <img src="assets/hytech/ht11-module-mass-breakdown.webp" width="501" height="447" loading="lazy" decoding="async" alt="Battery segment mass breakdown, with cells accounting for 78 percent">
+                                    <span class="gallery-caption">Battery segment mass breakdown</span>
+                                </a>
+                                <a class="gallery-item" href="assets/hytech/ht11-cell-discharge-curves.webp">
+                                    <img src="assets/hytech/ht11-cell-discharge-curves.webp" width="921" height="532" loading="lazy" decoding="async" alt="Cell voltage versus discharged capacity at 25 degrees Celsius for several discharge rates">
+                                    <span class="gallery-caption">Cell discharge curves by C-rate</span>
+                                </a>
+                            </div>
+                        </details>
+                    </article>
+
+                    <div class="additional-projects">
+                        <article class="project" id="battery-interconnect">
+                            <header class="project-heading">
+                                <p class="project-meta">HyTech Racing <span>·</span> Battery hardware</p>
+                                <h3>Pouch-Cell Battery Interconnect</h3>
+                            </header>
+                            <div class="project-body">
+                                <div class="project-method">
+                                    <h4>Motivation</h4>
+                                    <p>Plastic creep increased contact resistance in the original joint. The next design completed 50 km of pre-competition testing without an interconnect fault, but variable stud retention, adhesive delamination, and plate bowing made assembly difficult to repeat.</p>
+                                    <h4>Approach</h4>
+                                    <p>I redesigned the joint around a central T-bolt and a CNC-machined, flanged compression limiter. The metal stack controls joint height and preload and removes the stud-pressing and adhesive-bonding steps.</p>
+                                </div>
+                                <div class="project-result">
+                                    <h4>Results</h4>
+                                    <p class="result-value">252 fewer parts</p>
+                                    <p>The redesign saves <strong>514 g</strong> across the pack. Four-wire contact resistance, thermal cycling, and cell-tab punching were identified as follow-up validation.</p>
+                                </div>
+                            </div>
+                            <details class="project-figures">
+                                <summary>Interconnect designs and assembly <span class="figure-count">(4)</span><span class="figure-toggle" aria-hidden="true"></span></summary>
+                                <div class="project-gallery">
+                                    <a class="gallery-item" href="assets/hytech/battery-module.webp">
+                                        <img src="assets/hytech/battery-module.webp" width="519" height="362" loading="lazy" decoding="async" alt="Exploded CAD view of the pouch-cell module and sensing board">
+                                        <span class="gallery-caption">Battery module assembly</span>
+                                    </a>
+                                    <a class="gallery-item" href="assets/hytech/original-interconnect-stackup.webp">
+                                        <img src="assets/hytech/original-interconnect-stackup.webp" width="808" height="420" loading="lazy" decoding="async" alt="HTX interconnect cross-section with two press-fit studs">
+                                        <span class="gallery-caption">Original press-fit stackup</span>
+                                    </a>
+                                    <a class="gallery-item" href="assets/hytech/interconnect-assembly.webp">
+                                        <img src="assets/hytech/interconnect-assembly.webp" width="829" height="785" loading="lazy" decoding="async" alt="Team member using a torque tool on an assembled battery segment">
+                                        <span class="gallery-caption">Assembly and torque checks</span>
+                                    </a>
+                                    <a class="gallery-item" href="assets/hytech/center-clamp-stackup.webp">
+                                        <img src="assets/hytech/center-clamp-stackup.webp" width="808" height="710" loading="lazy" decoding="async" alt="Cross-section of the redesign showing a central T-bolt and flanged compression limiter">
+                                        <span class="gallery-caption">Redesigned center clamp</span>
+                                    </a>
+                                </div>
+                            </details>
+                        </article>
+
+                        <article class="project" id="inverter-repackaging">
+                            <header class="project-heading">
+                                <p class="project-meta">HyTech Racing <span>·</span> 2025–26 Formula SAE vehicle</p>
+                                <h3>Inverter Repackaging &amp; Integration</h3>
+                            </header>
+                            <div class="project-body">
+                                <div class="project-method">
+                                    <h4>Motivation</h4>
+                                    <p>The 80 kW HTX tractive system routed three-phase motor cables through the aero package, complicating battery installation. The new layout needed room for the cables, separation from signal wiring, and water sealing.</p>
+                                    <h4>Approach</h4>
+                                    <p>I moved the motor connectors rearward in CATIA V6, allowed room for cable bend radii, separated encoder and power wiring, and added conductive shielding. I sized the lid fastener spacing for even gasket compression.</p>
+                                </div>
+                                <div class="project-result">
+                                    <h4>Results</h4>
+                                    <p class="result-value">20% less BMS packet loss</p>
+                                    <p>In-house and competition rain tests showed <strong>zero water ingress</strong>. The assembly was easier to maneuver into the chassis, with total installation time roughly unchanged.</p>
+                                </div>
+                            </div>
+                            <details class="project-figures">
+                                <summary>Inverter layout and hardware <span class="figure-count">(3)</span><span class="figure-toggle" aria-hidden="true"></span></summary>
+                                <div class="project-gallery">
+                                    <a class="gallery-item" href="assets/hytech/inverter-original-cad.webp">
+                                        <img src="assets/hytech/inverter-original-cad.webp" width="594" height="479" loading="lazy" decoding="async" alt="CAD view of the original inverter enclosure and connector routing">
+                                        <span class="gallery-caption">Original rear packaging</span>
+                                    </a>
+                                    <a class="gallery-item" href="assets/hytech/inverter-repackaged.webp">
+                                        <img src="assets/hytech/inverter-repackaged.webp" width="524" height="462" loading="lazy" decoding="async" alt="Repackaged inverter on a workbench with a carbon-fiber lid and rear-facing connectors">
+                                        <span class="gallery-caption">Repackaged inverter assembly</span>
+                                    </a>
+                                    <a class="gallery-item" href="assets/hytech/inverter-lid-draft.webp">
+                                        <img src="assets/hytech/inverter-lid-draft.webp" width="471" height="370" loading="lazy" decoding="async" alt="Color-coded CAD analysis of draft angles for the carbon-fiber lid">
+                                        <span class="gallery-caption">Lid draft-angle analysis</span>
+                                    </a>
+                                </div>
+                            </details>
+                        </article>
+
+                        <article class="project project--control" id="drone-mpc">
+                            <header class="project-heading">
+                                <p class="project-meta">Georgia Tech <span>·</span> Optimal control coursework</p>
+                                <h3>Model Predictive Control for Drone Flight</h3>
+                            </header>
+                            <div class="project-body">
+                                <div class="project-method">
+                                    <h4>Motivation</h4>
+                                    <p>A drone must track a flight reference within its actuator limits. An onboard controller also needs to compute each command within the control update period.</p>
+                                    <h4>Approach</h4>
+                                    <p>I’m building a closed-loop MPC simulation in MATLAB. At each update, the controller predicts motion over a finite horizon, optimizes the input sequence subject to actuator bounds, applies the first command, and replans from the updated state.</p>
+                                </div>
+                                <div class="project-result">
+                                    <h4>Results</h4>
+                                    <p class="result-value">Controller in development</p>
+                                    <p>Planned validation covers hover and waypoint tracking in simulation. I’ll measure position tracking error (RMSE), disturbance recovery time, input-limit violations, and solve time relative to the control update period.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="additional-projects">
+                        <article class="project" id="pouch-cell-testing">
+                            <header class="project-heading">
+                                <p class="project-meta">HyTech Racing <span>·</span> Battery characterization</p>
+                                <h3>Pouch-Cell Testing &amp; 2RC Modeling</h3>
+                            </header>
+                            <div class="project-body">
+                                <div class="project-method">
+                                    <h4>Motivation</h4>
+                                    <p>The 6.29 kWh HTX pack needed a state-of-charge estimate that captured the cells’ voltage response under endurance loads.</p>
+                                    <h4>Approach</h4>
+                                    <p>I used preliminary Hybrid Pulse Power Characterization (HPPC) tests to fit a two-RC equivalent circuit and derive voltage–state-of-charge curves at high discharge rates. The setup used shorter relaxation periods and less thermal isolation than the installed pack.</p>
+                                </div>
+                                <div class="project-result">
+                                    <h4>Results</h4>
+                                    <p class="result-value">2RC model used in testing</p>
+                                    <p>The team incorporated the fitted parameters into an extended Kalman filter for state-of-charge estimation during endurance test sessions.</p>
+                                </div>
+                            </div>
+                            <details class="project-figures">
+                                <summary>Cell test setup and data <span class="figure-count">(2)</span><span class="figure-toggle" aria-hidden="true"></span></summary>
+                                <div class="project-gallery">
+                                    <a class="gallery-item" href="assets/hytech/cell-test-bench.webp">
+                                        <img src="assets/hytech/cell-test-bench.webp" width="1160" height="604" loading="lazy" decoding="async" alt="Pouch cell on a test bench with current leads and thermistors">
+                                        <span class="gallery-caption">Instrumented pouch-cell setup</span>
+                                    </a>
+                                    <a class="gallery-item" href="assets/hytech/hppc-voltage-response.webp">
+                                        <img src="assets/hytech/hppc-voltage-response.webp" width="924" height="567" loading="lazy" decoding="async" alt="Measured voltage response during charge, discharge, and rest">
+                                        <span class="gallery-caption">Measured HPPC voltage response</span>
+                                    </a>
+                                </div>
+                            </details>
+                        </article>
+
+                        <article class="project" id="axial-flux-motor">
+                            <header class="project-heading">
+                                <p class="project-meta">Personal project <span>·</span> Electric machine design</p>
+                                <h3>Yokeless Axial Flux Motor</h3>
+                            </header>
+                            <div class="project-body">
+                                <div class="project-method">
+                                    <h4>Motivation</h4>
+                                    <p>I wanted to study how air-gap flux, winding layout, and magnet geometry affect torque and packaging in a compact motor.</p>
+                                    <h4>Approach</h4>
+                                    <p>I’m exploring a yokeless axial-flux layout with two permanent-magnet rotors. I plan to use Siemens E-Machine Design and Simcenter 3D to model the magnetic circuit.</p>
+                                </div>
+                                <div class="project-result">
+                                    <h4>Results</h4>
+                                    <p class="result-value">Early design stage</p>
+                                    <p>The next step is to define the rotor and stator geometry for initial torque and efficiency simulations.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="skills shell" id="skills" aria-labelledby="skills-heading">
+            <h2 id="skills-heading">Technical skills</h2>
+            <div class="skills-grid">
+                <div>
+                    <h3>Controls, robotics &amp; software</h3>
+                    <p>Model predictive control, MATLAB/Simulink, ROS 2, Gazebo, Python, SLAM, computer vision</p>
+                </div>
+                <div>
+                    <h3>Simulation &amp; analysis</h3>
+                    <p>Star-CCM+, ANSYS Fluent, Abaqus, LS-DYNA, ANSA/META, battery thermal modeling</p>
+                </div>
+                <div>
+                    <h3>Mechanical design</h3>
+                    <p>CATIA V6, SOLIDWORKS, nTopology, DFM, CNC machining, additive manufacturing</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact shell" id="contact" aria-labelledby="contact-heading">
+            <h2 id="contact-heading">Contact</h2>
+            <ul class="contact-links">
+                <li><a href="mailto:sauravbavdekar@gmail.com">sauravbavdekar@gmail.com</a></li>
+                <li><a href="https://www.linkedin.com/in/sauravbavdekar">linkedin.com/in/sauravbavdekar</a></li>
+                <li><a href="tel:+15186989562">+1 (518) 698-9562</a></li>
+            </ul>
+        </section>
+
+        <section class="print-figures shell" id="print-figures" aria-labelledby="print-figures-heading">
+            <h2 id="print-figures-heading">Project figures</h2>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="shell footer-inner">
+            <small>© 2026 Saurav Bavdekar</small>
+            <a href="#top">Back to top</a>
+        </div>
+    </footer>
+
+    <dialog id="lightbox" class="lightbox" aria-label="Project image viewer">
+        <button class="lightbox-close" id="lightbox-close" type="button" autofocus>Close</button>
+        <figure>
+            <img class="lightbox-image" id="lightbox-image" alt="">
+            <figcaption id="lightbox-caption" aria-live="polite"></figcaption>
+        </figure>
+        <div class="lightbox-controls">
+            <button id="lightbox-previous" type="button">Previous</button>
+            <span id="lightbox-counter"></span>
+            <button id="lightbox-next" type="button">Next</button>
+        </div>
+    </dialog>
+</body>
+</html>
