@@ -297,6 +297,67 @@ figcaption {
     line-height: 1.45;
 }
 
+.control-diagram {
+    margin-bottom: 1.3rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.45rem;
+    background: var(--paper);
+}
+
+.control-diagram figcaption {
+    margin: 0 0 0.7rem;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.control-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.control-steps li {
+    position: relative;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 0.25rem;
+    background: var(--surface);
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+.control-steps li + li::before {
+    position: absolute;
+    top: 50%;
+    left: -0.85rem;
+    width: 0.42rem;
+    height: 0.42rem;
+    border: solid #648571;
+    border-width: 1px 1px 0 0;
+    transform: translateY(-50%) rotate(45deg);
+    content: "";
+}
+
+.control-steps strong,
+.control-steps span {
+    display: block;
+}
+
+.control-steps span {
+    margin-top: 0.2rem;
+    color: var(--muted);
+}
+
+.control-feedback {
+    margin-top: 0.65rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
 .project-body {
     display: grid;
     grid-template-columns: minmax(0, 1.65fr) minmax(12rem, 1fr);
@@ -354,15 +415,15 @@ figcaption {
 }
 
 .project-figures {
-    margin-top: 1.25rem;
-    border-top: 1px solid var(--line);
+    margin-top: 0.55rem;
+    border-bottom: 1px solid var(--line);
 }
 
 .project-figures summary {
     display: flex;
     align-items: center;
     gap: 0.35rem;
-    padding-block: 0.7rem 0.1rem;
+    padding-block: 0.45rem 0.55rem;
     color: var(--accent);
     font-size: 0.9rem;
     font-weight: 650;
@@ -399,10 +460,22 @@ figcaption {
 }
 
 .project-gallery {
+    margin-bottom: 1.4rem;
+}
+
+.gallery-featured,
+.gallery-more {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.6rem;
-    margin-top: 0.85rem;
+    gap: 0.7rem;
+}
+
+.gallery-featured {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gallery-more {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-block: 0.2rem 0.7rem;
 }
 
 .gallery-item {
@@ -424,16 +497,26 @@ figcaption {
     width: 100%;
     height: auto;
     aspect-ratio: 4 / 3;
+    padding: 0.5rem;
     object-fit: contain;
-    background: var(--surface);
+    background: var(--paper);
+}
+
+.gallery-featured img {
+    aspect-ratio: 3 / 2;
+}
+
+.gallery-item--photo img {
+    padding: 0;
+    object-fit: cover;
 }
 
 .gallery-caption {
     flex: 1;
-    padding: 0.4rem 0.55rem;
+    padding: 0.55rem 0.7rem;
     border-top: 1px solid var(--line);
-    background: var(--paper);
-    font-size: 0.82rem;
+    background: var(--surface);
+    font-size: 0.875rem;
     line-height: 1.35;
 }
 
@@ -595,13 +678,30 @@ html:has(.lightbox[open]) {
     }
 
     .project-index ul,
-    .project-gallery {
+    .gallery-more {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .project-body,
     .skills-grid {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .gallery-featured,
+    .control-steps {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .control-steps {
+        gap: 0.7rem;
+    }
+
+    .control-steps li + li::before {
+        top: -0.61rem;
+        left: 1rem;
+        transform: rotate(135deg);
     }
 }
 
@@ -627,7 +727,7 @@ html:has(.lightbox[open]) {
     .site-header,
     .skip-link,
     .project-index,
-    .project-figures,
+    .project-gallery,
     .site-footer,
     .lightbox {
         display: none;
@@ -738,23 +838,47 @@ html:has(.lightbox[open]) {
         gap: 11pt;
     }
 
+    .control-diagram {
+        margin-bottom: 7pt;
+        padding: 5pt 7pt;
+    }
+
+    .control-diagram figcaption,
+    .control-feedback {
+        margin: 2pt 0;
+        font-size: 8pt;
+    }
+
+    .control-steps {
+        gap: 7pt;
+    }
+
+    .control-steps li {
+        padding: 3pt 4pt;
+        font-size: 8pt;
+    }
+
+    .control-steps li + li::before {
+        display: none;
+    }
+
     .additional-projects {
         break-before: page;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 3pt 18pt;
     }
 
-    .project--control {
+    .project--trade-study {
         grid-column: 1 / -1;
     }
 
     .project--featured .project-body,
-    .additional-projects .project:not(.project--control) .project-body {
+    .additional-projects .project:not(.project--trade-study) .project-body {
         display: block;
     }
 
     .project--featured .project-result,
-    .additional-projects .project:not(.project--control) .project-result {
+    .additional-projects .project:not(.project--trade-study) .project-result {
         margin-top: 6pt;
     }
 
